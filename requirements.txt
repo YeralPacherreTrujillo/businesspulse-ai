@@ -1,0 +1,13 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+sqlalchemy
+pyodbc
+python-dotenv
+openpyxl
+streamlit
+plotly
+google-genai
+faker
+requests

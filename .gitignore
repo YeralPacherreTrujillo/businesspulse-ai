@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.vscode/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+# Datos (se regeneran con los scripts / se descargan de UCI)
+data/
