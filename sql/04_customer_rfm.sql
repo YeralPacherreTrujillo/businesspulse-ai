@@ -1,4 +1,3 @@
-
 USE BusinessPulseDB;
 GO
 
