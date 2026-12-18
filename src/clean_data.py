@@ -2,12 +2,16 @@ from pathlib import Path
 import hashlib
 import pandas as pd
 import numpy as np
+import sys
 
 # Rutas del proyecto
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 
-INPUT_FILE = DATA_DIR / "online_retail_II.xlsx"
+INPUT_FILE = (
+    Path(sys.argv[1]) if len(sys.argv) > 1
+    else DATA_DIR / "online_retail_II.xlsx"
+)
 OUTPUT_DIR = DATA_DIR / "processed"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -15,15 +19,14 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 print("Cargando dataset original...")
 
 # 1. Extracción de datos
-excel = pd.ExcelFile(INPUT_FILE)
-
-df = pd.concat(
-    [
-        pd.read_excel(excel, sheet_name=hoja)
-        for hoja in excel.sheet_names
-    ],
-    ignore_index=True
-)
+if INPUT_FILE.suffix.lower() == ".csv":
+    df = pd.read_csv(INPUT_FILE)
+else:
+    excel = pd.ExcelFile(INPUT_FILE)
+    df = pd.concat(
+        [pd.read_excel(excel, sheet_name=hoja) for hoja in excel.sheet_names],
+        ignore_index=True
+    )
 
 registros_originales = len(df)
 

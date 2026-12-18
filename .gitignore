@@ -8,3 +8,4 @@ __pycache__/
 
 # Datos (se regeneran con los scripts / se descargan de UCI)
 data/
+logs/

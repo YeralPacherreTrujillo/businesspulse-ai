@@ -7,14 +7,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "processed" / "daily_net_revenue.csv"
 
 
-# Ultimo dia con datos completos. El 2011-12-09 solo llega hasta las 12:50.
-# Quitar o actualizar este limite cuando el ETL incremental cargue datos nuevos.
-LAST_COMPLETE_DAY = pd.Timestamp("2011-12-08")
-
-
 def load_series() -> pd.Series:
     df = pd.read_csv(DATA_FILE, parse_dates=["date"], index_col="date")
-    df = df.loc[:LAST_COMPLETE_DAY]
     full_range = pd.date_range(df.index.min(), df.index.max(), freq="D")
     # Dias sin registro quedan como NaN (negocio cerrado)
     return df["net_revenue"].reindex(full_range)

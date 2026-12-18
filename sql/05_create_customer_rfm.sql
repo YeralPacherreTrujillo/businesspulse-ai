@@ -22,38 +22,6 @@ BEGIN
     CREATE UNIQUE CLUSTERED INDEX IX_customer_rfm_customer_id
     ON dbo.customer_rfm(customer_id);
 END;
-ELSE
-BEGIN
-    -- Actualizar los resultados sin eliminar la tabla
-    TRUNCATE TABLE dbo.customer_rfm;
-
-    INSERT INTO dbo.customer_rfm (
-        customer_id,
-        last_purchase,
-        recency,
-        frequency,
-        monetary,
-        r_score,
-        f_score,
-        m_score,
-        rfm_score,
-        total_score,
-        customer_segment
-    )
-    SELECT
-        customer_id,
-        last_purchase,
-        recency,
-        frequency,
-        monetary,
-        r_score,
-        f_score,
-        m_score,
-        rfm_score,
-        total_score,
-        customer_segment
-    FROM dbo.vw_customer_rfm;
-END;
 GO
 
 -- Validar la cantidad de clientes cargados

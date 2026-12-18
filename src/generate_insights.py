@@ -254,7 +254,8 @@ if __name__ == "__main__":
     else:
         print("Verificacion: todas las cifras del texto estan en los datos.")
 
-    if input("\n¿Guardar este resumen en SQL Server? (s/n): ").strip().lower() == "s":
+    auto = "--auto" in sys.argv
+    if auto or input("\n¿Guardar este resumen en SQL Server? (s/n): ").strip().lower() == "s":
         with engine.begin() as conn:
             conn.exec_driver_sql(DDL_FILE.read_text(encoding="utf-8"))
             conn.execute(text("""
