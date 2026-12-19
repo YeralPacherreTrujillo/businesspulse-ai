@@ -50,6 +50,8 @@ REGLAS ESTRICTAS:
 - No relaciones devoluciones o cancelaciones con un grupo de clientes: los datos de cancelaciones no estan separados por grupo. Las acciones sobre cancelaciones son de proceso o de revision, a nivel de toda la empresa.
 - Al citar el total pronosticado en el resumen, escribe "(15 dias operativos)" a continuacion.
 - No uses adverbios de intensidad (severamente, gravemente, fuertemente).
+- Escribe en español correcto, con tildes y eñes (por ejemplo: año, días, pronóstico, estacionalidad).
+- El error típico diario de validación mide cuánto se equivoca el modelo en un día cualquiera. No lo atribuyas a la estacionalidad ni lo presentes como incertidumbre del periodo.
 Responde SOLO con un JSON con estas claves:
 "titulo": string (maximo 15 palabras),
 "resumen": string (maximo 90 palabras),
